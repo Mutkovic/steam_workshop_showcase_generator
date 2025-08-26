@@ -41,8 +41,10 @@ def slice_gif(input_gif, output_dir, ffmpeg_path="ffmpeg"):
                "-vf", f"crop={strip_width}:{gif_h}:{x_offset}:0",
                "-loop", "0", str(out_path)]
         subprocess.run(cmd, check=True)
-        with open(out_path, "ab") as f:
-            f.write(bytes([33]))
+        with open(out_path, "r+b") as f:
+            f.seek(-1, 2)       
+            f.write(bytes([0x21]))  
+
 
 def main():
     parser = argparse.ArgumentParser()
@@ -50,7 +52,7 @@ def main():
     parser.add_argument("--fps", type=int, default=15)
     parser.add_argument("--start")
     parser.add_argument("--end")
-    parser.add_argument("--ffmpeg", default="ffmpeg")
+    parser.add_argument("--ffmpeg", default=r"C:\Program Files\ffmpeg-master-latest-win64-gpl-shared\bin\ffmpeg.exe")
     parser.add_argument("--height", type=int, default=450)
     parser.add_argument("--outdir", default="showcase")
     args = parser.parse_args()
